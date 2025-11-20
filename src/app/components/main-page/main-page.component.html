@@ -1,0 +1,27 @@
+<div>
+    <h1>hello there</h1>
+  <app-rxjs-practice></app-rxjs-practice>
+  <app-input-form (taskValuesend)="onTaskComplete($event)"></app-input-form>
+  <ul *ngFor="let task of list">
+    <div>
+    <li id={{task.id}}>{{task.task}}</li>
+    <span (click)="deletingTheData(task.id)">binBox</span>
+    </div>
+  </ul>
+  <h1>{{taskValue}}</h1>
+
+  <form [formGroup]="userForm" >
+  <input formControlName="name" (input)="checking($event)" placeholder="Name">
+
+  <div formGroupName="address"> 
+    <h3>Address</h3>
+    
+    <input formControlName="street" placeholder="Street"> 
+    <input formControlName="zip" placeholder="Zip Code">
+
+
+  </div>
+  <button (click)="onSubmit()">submit</button>
+</form>
+
+</div>
